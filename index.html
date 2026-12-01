@@ -709,6 +709,128 @@
       transition: background .2s ease, transform .2s ease;
     }
     .hero-perfil-link:hover { background: rgba(99,102,241,0.55); transform: translateY(-2px); }
+    .hero-perfil.hero-perfil-listo { animation: none; opacity: 1; transform: none; }
+
+    /* ════════════════════════════════════════════════
+       TOUR GUIADO — dedito que señala lo personalizado
+       ════════════════════════════════════════════════ */
+    .pcb-tour {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .pcb-tour.is-visible { opacity: 1; }
+    .pcb-tour [hidden] { display: none !important; }
+    .pcb-tour-foco {
+      position: fixed;
+      border-radius: 18px;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.68), 0 0 0 3px #818cf8, 0 0 28px 6px rgba(129,140,248,0.65);
+      pointer-events: none;
+      transition: top .4s cubic-bezier(.2,.8,.2,1), left .4s cubic-bezier(.2,.8,.2,1),
+                  width .4s cubic-bezier(.2,.8,.2,1), height .4s cubic-bezier(.2,.8,.2,1);
+      animation: pcbTourPulso 1.8s ease-in-out infinite;
+    }
+    @keyframes pcbTourPulso {
+      0%, 100% { box-shadow: 0 0 0 9999px rgba(2,6,23,0.68), 0 0 0 3px #818cf8, 0 0 22px 4px rgba(129,140,248,0.5); }
+      50%      { box-shadow: 0 0 0 9999px rgba(2,6,23,0.68), 0 0 0 3px #a5b4fc, 0 0 36px 10px rgba(129,140,248,0.8); }
+    }
+    .pcb-tour-mano {
+      position: fixed;
+      width: 44px;
+      font-size: 2.6rem;
+      line-height: 1;
+      text-align: center;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+      transition: top .4s cubic-bezier(.2,.8,.2,1), left .4s cubic-bezier(.2,.8,.2,1);
+      animation: pcbTourToque 1s ease-in-out infinite;
+    }
+    .pcb-tour-mano.arriba { animation-name: pcbTourToqueAbajo; }
+    @keyframes pcbTourToque {
+      0%, 100% { transform: translateY(6px); }
+      50%      { transform: translateY(-4px) scale(.94); }
+    }
+    @keyframes pcbTourToqueAbajo {
+      0%, 100% { transform: translateY(-6px); }
+      50%      { transform: translateY(4px) scale(.94); }
+    }
+    .pcb-tour-burbuja {
+      position: fixed;
+      box-sizing: border-box;
+      padding: 1.1rem 1.2rem 1rem;
+      border-radius: 18px;
+      text-align: left;
+      color: #0f172a;
+      background: rgba(255,255,255,0.97);
+      border: 1px solid rgba(99,102,241,0.25);
+      box-shadow: 0 24px 60px -18px rgba(15,23,42,0.6);
+      transition: top .4s cubic-bezier(.2,.8,.2,1), left .4s cubic-bezier(.2,.8,.2,1);
+    }
+    body.dark-mode .pcb-tour-burbuja {
+      color: #e5e7eb;
+      background: rgba(15,23,42,0.97);
+      border-color: rgba(129,140,248,0.35);
+    }
+    .pcb-tour-burbuja.pcb-tour-entra { animation: pcbTourEntra .35s cubic-bezier(.2,.8,.2,1); }
+    @keyframes pcbTourEntra {
+      from { opacity: 0; transform: translateY(8px) scale(.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    .pcb-tour-paso {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #6366f1;
+    }
+    body.dark-mode .pcb-tour-paso { color: #a5b4fc; }
+    .pcb-tour-titulo { margin: .25rem 0 .45rem; font-size: 1.08rem; line-height: 1.3; }
+    .pcb-tour-texto { font-size: .92rem; line-height: 1.5; color: #334155; }
+    body.dark-mode .pcb-tour-texto { color: #cbd5e1; }
+    .pcb-tour-resumen { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; }
+    .pcb-tour-resumen li {
+      display: flex;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .4rem .65rem;
+      border-radius: 10px;
+      background: rgba(99,102,241,0.08);
+    }
+    body.dark-mode .pcb-tour-resumen li { background: rgba(129,140,248,0.14); }
+    .pcb-tour-resumen b { color: #4338ca; }
+    body.dark-mode .pcb-tour-resumen b { color: #c7d2fe; }
+    .pcb-tour-acciones { display: flex; align-items: center; gap: .5rem; margin-top: .9rem; }
+    .pcb-tour-puntos { display: flex; gap: .3rem; margin-right: auto; }
+    .pcb-tour-omitir + .pcb-tour-puntos { margin-left: .25rem; }
+    .pcb-tour-puntos i {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(99,102,241,0.25);
+      transition: width .25s ease, background .25s ease;
+    }
+    .pcb-tour-puntos i.activo { width: 18px; border-radius: 999px; background: #6366f1; }
+    .pcb-tour-acciones button {
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: .45rem .85rem;
+      border: 1px solid transparent;
+    }
+    .pcb-tour-omitir { background: none; color: #64748b; padding-left: 0 !important; }
+    .pcb-tour-omitir:hover { color: #6366f1; }
+    .pcb-tour-atras { background: rgba(99,102,241,0.1); color: #4338ca; }
+    body.dark-mode .pcb-tour-atras { background: rgba(129,140,248,0.18); color: #c7d2fe; }
+    .pcb-tour-sig {
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      box-shadow: 0 10px 22px -10px rgba(99,102,241,0.8);
+    }
+    .pcb-tour-sig:hover { filter: brightness(1.08); }
+    .pcb-tour-acciones button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 
     /* Resalta el elemento donde el usuario había hecho clic al regresar */
     .pcb-retorno {
@@ -786,6 +908,7 @@
       .welcome-popup-card { transform: none !important; }
       .hero-perfil { animation: none; opacity: 1; transform: none; }
       .pcb-retorno { animation: none; }
+      .pcb-tour, .pcb-tour-foco, .pcb-tour-mano, .pcb-tour-burbuja { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -1853,7 +1976,7 @@
           <div class="service-icon">🎨</div>
           <h3>Artesanos</h3>
           <p>Portal del programa de Artesanos: proyectos, talleres y recursos para los estudiantes.</p>
-          <a href="https://artesanospcb.onrender.com/#inicio" class="btn btn-secondary btn-small">
+          <a href="https://pcbsystempr-cyber.github.io/artesanos-/" target="_self" class="btn btn-secondary btn-small">
             Visitar Artesanos
           </a>
         </article>
@@ -1863,7 +1986,7 @@
           <div class="service-icon">👨‍💻</div>
           <h3 data-translate="PCB Developers">PCB Developers</h3>
           <p data-translate="Portal del programa PCB Developers: proyectos de programación y desarrollo tecnológico.">Portal del programa PCB Developers: proyectos de programación y desarrollo tecnológico.</p>
-          <a href="developers/index.html" class="btn btn-secondary btn-small" data-translate="Acceder a PCB Developers">
+          <a href="https://pcbsystempr-cyber.github.io/PCB-Developers/" target="_self" class="btn btn-secondary btn-small" data-translate="Acceder a PCB Developers">
             Acceder a PCB Developers
           </a>
         </article>
@@ -1873,7 +1996,7 @@
           <div class="service-icon">🔬</div>
           <h3 data-translate="PCB Science Research Club">PCB Science Research Club</h3>
           <p data-translate="Club de investigación científica: proyectos, experimentos y divulgación.">Club de investigación científica: proyectos, experimentos y divulgación.</p>
-          <a href="https://pcb-science-research-club.vercel.app/" class="btn btn-secondary btn-small" target="_blank" rel="noopener" data-translate="Visitar Science Research Club">
+          <a href="https://pcb-science-research-club.vercel.app/" target="_self" class="btn btn-secondary btn-small" target="_blank" rel="noopener" data-translate="Visitar Science Research Club">
             Visitar Science Research Club
           </a>
         </article>
@@ -2014,7 +2137,7 @@
           <p data-translate="Consulta el récord de asistencia, tardanzas y ausencias de tu hijo.">
             Consulta el récord de asistencia, tardanzas y ausencias de tu hijo.
           </p>
-          <a href="https://informacionestudiantil.dde.pr/public/home.html" class="btn btn-secondary btn-small"
+          <a href="https://informacionestudiantil.dde.pr/public/home.html" target="_self" class="btn btn-secondary btn-small"
             target="_blank" rel="noopener" data-translate="Ver asistencia">
             Ver asistencia
           </a>
@@ -2051,7 +2174,7 @@
           <p data-translate="Portal del evento Casa Abierta 2026: conoce nuestras instalaciones, programas y proyectos.">
             Portal del evento Casa Abierta 2026: conoce nuestras instalaciones, programas y proyectos.
           </p>
-          <a href="https://pcbsystempr-cyber.github.io/casaabierta2026/" class="btn btn-secondary btn-small" target="_blank" rel="noopener" data-translate="Visitar Casa Abierta">
+          <a href="https://pcbsystempr-cyber.github.io/casaabierta2026/" target="_self" class="btn btn-secondary btn-small" target="_blank" rel="noopener" data-translate="Visitar Casa Abierta">
             Visitar Casa Abierta
           </a>
         </article>
@@ -2113,7 +2236,7 @@
           <p data-translate="Recursos de apoyo emocional, salud mental y seguridad para los estudiantes.">
             Recursos de apoyo emocional, salud mental y seguridad para los estudiantes.
           </p>
-          <a href="https://pcbsystempr-cyber.github.io/Unidad_de_Apoyo_Socioemocional_Prueba/" target="_self" class="btn btn-secondary btn-small"
+          <a href="https://pcbsystempr-cyber.github.io/Unidad_de_Apoyo_Socioemocional_Prueba/" target="_self" target="_self" class="btn btn-secondary btn-small"
             target="_blank" rel="noopener" data-translate="Ver recursos">
             Ver recursos
           </a>
@@ -2172,7 +2295,7 @@
             <h4 data-translate="Eventos importantes">Eventos importantes</h4>
             <a href="promociones.html" class="btn btn-primary" data-translate="🎓 Ver promociones">🎓 Ver
               promociones</a>
-            <a href="https://www.instagram.com/clase.eunoiia/" class="btn btn-primary" target="_blank"
+            <a href="https://www.instagram.com/clase.aura2027/" target="_self" class="btn btn-primary" target="_blank"
               data-translate="🎓 Clase Eunoiia">🎓 Clase Eunoiia</a>
           </article>
         </div>
@@ -2337,7 +2460,7 @@
           <p data-translate="Síguenos en Facebook para estar al día con las novedades.">
             Síguenos en Facebook para estar al día con las novedades.
           </p>
-          <a href="https://www.facebook.com/p/Escuela-Superior-Vocacional-Pablo-Col%C3%B3n-Berdecia-100057389681928/?locale=es_LA"
+          <a href="https://www.facebook.com/p/Escuela-Superior-Vocacional-Pablo-Col%C3%B3n-Berdecia-100057389681928/?locale=es_LA" target="_self"
             class="btn btn-primary" target="_blank" rel="noopener" style="margin-top: 1rem;">
             Visitar Facebook
           </a>
