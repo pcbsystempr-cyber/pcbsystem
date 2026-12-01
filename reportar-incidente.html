@@ -100,8 +100,13 @@
       <div style="border-top:1px solid rgba(255,255,255,0.1);margin:1rem 0;"></div>
       <div class="sidebar-item" id="themeToggle"><span class="sidebar-icon">🎨</span><span class="sidebar-text">Cambiar Tema</span><span class="sidebar-arrow">›</span></div>
       <div class="theme-options" id="themeOptions" style="display:none;">
-        <button class="theme-option" id="selectLightMode">☀️ Modo Claro</button>
-        <button class="theme-option" id="selectDarkMode">🌙 Modo Oscuro</button>
+        <button class="theme-option" id="selectLightMode"><span>☀️</span> Modo Claro</button>
+        <button class="theme-option" id="selectDarkMode"><span>🌙</span> Modo Oscuro</button>
+      </div>
+      <div class="sidebar-item" id="languageToggle"><span class="sidebar-icon">🌐</span><span class="sidebar-text">Cambiar Idioma</span><span class="sidebar-arrow">›</span></div>
+      <div class="theme-options" id="languageOptions" style="display:none;">
+        <button class="theme-option" data-lang="es"><span>🇵🇷</span> Español</button>
+        <button class="theme-option" data-lang="en"><span>🇺🇸</span> English</button>
       </div>
     </div>
   </div>
@@ -113,7 +118,12 @@
           tt=document.getElementById('themeToggle'),to=document.getElementById('themeOptions'),
           sl=document.getElementById('selectLightMode'),sd=document.getElementById('selectDarkMode');
       function open(){ sm.classList.add('active'); so.classList.add('active'); }
-      function close(){ sm.classList.remove('active'); so.classList.remove('active'); if(to) to.style.display='none'; }
+      var lt=document.getElementById('languageToggle'),lo=document.getElementById('languageOptions');
+      function close(){ sm.classList.remove('active'); so.classList.remove('active'); if(to) to.style.display='none'; if(lo) lo.style.display='none'; }
+      if(lt) lt.addEventListener('click',function(){ lo.style.display=lo.style.display==='block'?'none':'block'; });
+      document.querySelectorAll('[data-lang]').forEach(function(b){
+        b.addEventListener('click',function(){ cambiarIdiomaPagina(b.getAttribute('data-lang')); close(); });
+      });
       if(hBtn) hBtn.addEventListener('click',open);
       if(cs)   cs.addEventListener('click',close);
       if(so)   so.addEventListener('click',close);
@@ -175,16 +185,16 @@
               <div class="ri-field">
                 <label class="ri-label">Tipo de Situación *</label>
                 <select class="ri-select" id="riTipo" required>
-                  <option value="">Seleccione...</option>
-                  <option value="bullying">Acoso Escolar (Bullying)</option>
-                  <option value="fight">Pelea / Agresión Física</option>
-                  <option value="threat">Amenaza / Intimidación</option>
-                  <option value="theft">Robo / Hurto</option>
-                  <option value="vandalism">Vandalismo / Daño a Propiedad</option>
-                  <option value="substances">Sustancias Controladas</option>
-                  <option value="weapon">Arma u Objeto Peligroso</option>
-                  <option value="cyber">Ciberacoso</option>
-                  <option value="other">Otro</option>
+                  <option value="" data-translate="Seleccione...">Seleccione...</option>
+                  <option value="bullying" data-translate="Acoso Escolar (Bullying)">Acoso Escolar (Bullying)</option>
+                  <option value="fight" data-translate="Pelea / Agresión Física">Pelea / Agresión Física</option>
+                  <option value="threat" data-translate="Amenaza / Intimidación">Amenaza / Intimidación</option>
+                  <option value="theft" data-translate="Robo / Hurto">Robo / Hurto</option>
+                  <option value="vandalism" data-translate="Vandalismo / Daño a Propiedad">Vandalismo / Daño a Propiedad</option>
+                  <option value="substances" data-translate="Sustancias Controladas">Sustancias Controladas</option>
+                  <option value="weapon" data-translate="Arma u Objeto Peligroso">Arma u Objeto Peligroso</option>
+                  <option value="cyber" data-translate="Ciberacoso">Ciberacoso</option>
+                  <option value="other" data-translate="Otro">Otro</option>
                 </select>
               </div>
               <div class="ri-field">
@@ -195,32 +205,35 @@
             <div class="ri-field">
               <label class="ri-label">Descripción Detallada *</label>
               <textarea class="ri-textarea" id="riDescripcion" rows="4" required
-                placeholder="Nombres de involucrados, testigos, lugar exacto y detalles de lo ocurrido..."></textarea>
+                placeholder="Nombres de involucrados, testigos, lugar exacto y detalles de lo ocurrido..."
+                data-translate-placeholder="Nombres de involucrados, testigos, lugar exacto y detalles de lo ocurrido..."></textarea>
             </div>
             <div class="ri-field">
               <label class="ri-label">Lugar del Incidente *</label>
               <select class="ri-select" id="riLugar" required>
-                <option value="">Seleccione...</option>
-                <option>Salón de clases</option>
-                <option>Pasillo / Corredor</option>
-                <option>Cafetería / Comedor</option>
-                <option>Baños</option>
-                <option>Cancha / Área deportiva</option>
-                <option>Estacionamiento</option>
-                <option>Redes sociales / Internet</option>
-                <option>Otro lugar</option>
+                <!-- value fijo en español para que los reportes se guarden igual en ambos idiomas -->
+                <option value="" data-translate="Seleccione...">Seleccione...</option>
+                <option value="Salón de clases" data-translate="Salón de clases">Salón de clases</option>
+                <option value="Pasillo / Corredor" data-translate="Pasillo / Corredor">Pasillo / Corredor</option>
+                <option value="Cafetería / Comedor" data-translate="Cafetería / Comedor">Cafetería / Comedor</option>
+                <option value="Baños" data-translate="Baños">Baños</option>
+                <option value="Cancha / Área deportiva" data-translate="Cancha / Área deportiva">Cancha / Área deportiva</option>
+                <option value="Estacionamiento" data-translate="Estacionamiento">Estacionamiento</option>
+                <option value="Redes sociales / Internet" data-translate="Redes sociales / Internet">Redes sociales / Internet</option>
+                <option value="Otro lugar" data-translate="Otro lugar">Otro lugar</option>
               </select>
             </div>
             <div class="ri-confidential">
               <i class="fas fa-shield-alt"></i>
-              Tu contacto es opcional — solo para darte seguimiento si lo deseas
+              <span>Tu contacto es opcional — solo para darte seguimiento si lo deseas</span>
             </div>
             <div class="ri-field">
               <label class="ri-label">Tu Nombre o Teléfono (Opcional)</label>
-              <input type="text" class="ri-input" id="riContacto" placeholder="Déjalo en blanco para ser anónimo/a">
+              <input type="text" class="ri-input" id="riContacto" placeholder="Déjalo en blanco para ser anónimo/a"
+                data-translate-placeholder="Déjalo en blanco para ser anónimo/a">
             </div>
             <button type="submit" class="ri-btn">
-              <i class="fas fa-paper-plane"></i> Enviar Reporte Confidencial
+              <i class="fas fa-paper-plane"></i> <span>Enviar Reporte Confidencial</span>
             </button>
           </form>
         </div>
@@ -231,7 +244,7 @@
           <h3>¡Reporte Enviado!</h3>
           <p>Tu reporte fue recibido. El director tomará acción de inmediato.</p>
           <div class="ticket-box">
-            <div class="t-label">NÚMERO DE REPORTE</div>
+            <div class="t-label" data-translate="NÚMERO DE REPORTE">NÚMERO DE REPORTE</div>
             <div class="t-num" id="riTicket"></div>
           </div>
           <p style="font-size:0.82rem;color:#94a3b8;margin-top:0.5rem;">Guarda este número para referencia futura.</p>
@@ -260,12 +273,22 @@
   <footer class="site-footer">
     <div class="container">
       <p>&copy; <script>document.write(new Date().getFullYear());</script>
-        Escuela Superior Vocacional Pablo Colón Berdecia. Todos los derechos reservados.</p>
+        <span>Escuela Superior Vocacional Pablo Colón Berdecia. Todos los derechos reservados.</span></p>
     </div>
   </footer>
 
   <script src="script.js"></script>
   <script>
+    // Traducción de la página (usa translations.js) + título y atributo lang
+    var TITULO_PAGINA = { es: document.title, en: 'Report an Incident – Pablo Colón Berdecia Vocational High School' };
+    function cambiarIdiomaPagina(lang) {
+      if (typeof translatePage === 'function') translatePage(lang);
+      document.documentElement.setAttribute('lang', lang);
+      document.title = TITULO_PAGINA[lang] || TITULO_PAGINA.es;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (localStorage.getItem('language') === 'en') cambiarIdiomaPagina('en');
+    });
     function submitRI(e){
       e.preventDefault();
       var ticket = 'RI-' + Date.now().toString().slice(-6);

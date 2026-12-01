@@ -88,8 +88,13 @@
       <div style="border-top:1px solid rgba(255,255,255,0.1);margin:1rem 0;"></div>
       <div class="sidebar-item" id="themeToggle"><span class="sidebar-icon">🎨</span><span class="sidebar-text">Cambiar Tema</span><span class="sidebar-arrow">›</span></div>
       <div class="theme-options" id="themeOptions" style="display:none;">
-        <button class="theme-option" id="selectLightMode">☀️ Modo Claro</button>
-        <button class="theme-option" id="selectDarkMode">🌙 Modo Oscuro</button>
+        <button class="theme-option" id="selectLightMode"><span>☀️</span> Modo Claro</button>
+        <button class="theme-option" id="selectDarkMode"><span>🌙</span> Modo Oscuro</button>
+      </div>
+      <div class="sidebar-item" id="languageToggle"><span class="sidebar-icon">🌐</span><span class="sidebar-text">Cambiar Idioma</span><span class="sidebar-arrow">›</span></div>
+      <div class="theme-options" id="languageOptions" style="display:none;">
+        <button class="theme-option" data-lang="es"><span>🇵🇷</span> Español</button>
+        <button class="theme-option" data-lang="en"><span>🇺🇸</span> English</button>
       </div>
     </div>
   </div>
@@ -101,7 +106,12 @@
           tt=document.getElementById('themeToggle'),to=document.getElementById('themeOptions'),
           sl=document.getElementById('selectLightMode'),sd=document.getElementById('selectDarkMode');
       function open(){sm.classList.add('active');so.classList.add('active');}
-      function close(){sm.classList.remove('active');so.classList.remove('active');if(to)to.style.display='none';}
+      var lt=document.getElementById('languageToggle'),lo=document.getElementById('languageOptions');
+      function close(){sm.classList.remove('active');so.classList.remove('active');if(to)to.style.display='none';if(lo)lo.style.display='none';}
+      if(lt)lt.addEventListener('click',function(){lo.style.display=lo.style.display==='block'?'none':'block';});
+      document.querySelectorAll('[data-lang]').forEach(function(b){
+        b.addEventListener('click',function(){cambiarIdiomaPagina(b.getAttribute('data-lang'));close();});
+      });
       if(hBtn)hBtn.addEventListener('click',open);
       if(cs)cs.addEventListener('click',close);
       if(so)so.addEventListener('click',close);
@@ -166,7 +176,7 @@
           </div>
           <div class="pe-steps">
             <h4>Pasos a seguir</h4>
-            <div class="pe-step"><div class="pe-step-num">1</div><span><strong>Agáchate, cúbrete y sujétate</strong> bajo un escritorio resistente.</span></div>
+            <div class="pe-step"><div class="pe-step-num">1</div><span><strong><span>Agáchate, cúbrete y sujétate</span></strong> <span>bajo un escritorio resistente.</span></span></div>
             <div class="pe-step"><div class="pe-step-num">2</div><span>Aléjate de ventanas, estantes y objetos que puedan caer.</span></div>
             <div class="pe-step"><div class="pe-step-num">3</div><span>Permanece dentro hasta que el movimiento cese.</span></div>
             <div class="pe-step"><div class="pe-step-num">4</div><span>Evacúa con calma si el edificio está dañado.</span></div>
@@ -248,12 +258,12 @@
       <div class="pe-rules">
         <h2>📋 Reglas Generales ante toda Emergencia</h2>
         <ul>
-          <li><strong>Mantén la calma</strong> — el pánico dificulta la respuesta y puede causar más daño.</li>
-          <li><strong>Sigue las instrucciones</strong> del maestro, director o personal de seguridad designado.</li>
-          <li><strong>No uses el teléfono celular</strong> durante la emergencia, salvo para llamar al 9-1-1.</li>
-          <li><strong>No regreses</strong> al edificio hasta recibir autorización oficial.</li>
-          <li><strong>Conoce tu punto de encuentro</strong> — cada salón tiene uno asignado en el patio.</li>
-          <li><strong>Reporta</strong> cualquier situación sospechosa antes de que se convierta en emergencia.</li>
+          <li><strong><span>Mantén la calma</span></strong> <span>— el pánico dificulta la respuesta y puede causar más daño.</span></li>
+          <li><strong><span>Sigue las instrucciones</span></strong> <span>del maestro, director o personal de seguridad designado.</span></li>
+          <li><strong><span>No uses el teléfono celular</span></strong> <span>durante la emergencia, salvo para llamar al 9-1-1.</span></li>
+          <li><strong><span>No regreses</span></strong> <span>al edificio hasta recibir autorización oficial.</span></li>
+          <li><strong><span>Conoce tu punto de encuentro</span></strong> <span>— cada salón tiene uno asignado en el patio.</span></li>
+          <li><strong><span>Reporta</span></strong> <span>cualquier situación sospechosa antes de que se convierta en emergencia.</span></li>
         </ul>
       </div>
 
@@ -269,9 +279,21 @@
   <footer class="site-footer">
     <div class="container">
       <p>&copy; <script>document.write(new Date().getFullYear());</script>
-        Escuela Superior Vocacional Pablo Colón Berdecia. Todos los derechos reservados.</p>
+        <span>Escuela Superior Vocacional Pablo Colón Berdecia. Todos los derechos reservados.</span></p>
     </div>
   </footer>
   <script src="script.js"></script>
+  <script>
+    // Traducción de la página (usa translations.js) + título y atributo lang
+    var TITULO_PAGINA = { es: document.title, en: 'Emergency Protocol – Pablo Colón Berdecia Vocational High School' };
+    function cambiarIdiomaPagina(lang) {
+      if (typeof translatePage === 'function') translatePage(lang);
+      document.documentElement.setAttribute('lang', lang);
+      document.title = TITULO_PAGINA[lang] || TITULO_PAGINA.es;
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (localStorage.getItem('language') === 'en') cambiarIdiomaPagina('en');
+    });
+  </script>
 </body>
 </html>
