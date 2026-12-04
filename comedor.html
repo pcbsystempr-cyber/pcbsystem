@@ -1006,34 +1006,60 @@
               }
             };
 
-            // Priority: localStorage > JSON file
-            const localData = localStorage.getItem('pcb_content_data');
-            let contentData = localData ? JSON.parse(localData) : {};
+            // Fuente principal: data/content-data.json (lo publicado).
+            // localStorage solo se usa si el JSON no carga o si tiene una
+            // imagen de menú más reciente (p. ej. el admin en su propio equipo).
+            const DEFAULT_MENU = {
+              desayuno: ['Revoltillo', 'Peras Frescas', 'Melocotones', 'Leche'],
+              almuerzo: ['Arroz', 'Habichuelas guisadas con calabaza', 'Carne de Cerdo', 'Zanahoria', 'Manzana', 'Coctel de fruta']
+            };
 
-            // Check if we have menu data in localStorage
-            if (contentData && contentData.menu_comedor) {
-              console.log('🍽️ Cargando menú desde localStorage (prioridad)');
-              renderMenu(contentData.menu_comedor);
-            } else {
-              // Try to load from JSON file
-              console.log('📂 Intentando cargar menú desde JSON...');
-              fetch('data/content-data.json')
-                .then(response => response.json())
-                .then(data => {
-                  console.log('✅ Menú cargado desde JSON');
-                  renderMenu(data.menu_comedor || {
-                    desayuno: ['Revoltillo', 'Peras Frescas', 'Melocotones', 'Leche'],
-                    almuerzo: ['Arroz', 'Habichuelas guisadas con calabaza', 'Carne de Cerdo', 'Zanahoria', 'Manzana', 'Coctel de fruta']
-                  });
-                })
-                .catch(error => {
-                  console.log('⚠️ Error cargando JSON, usando valores por defecto');
-                  renderMenu({
-                    desayuno: ['Revoltillo', 'Peras Frescas', 'Melocotones', 'Leche'],
-                    almuerzo: ['Arroz', 'Habichuelas guisadas con calabaza', 'Carne de Cerdo', 'Zanahoria', 'Manzana', 'Coctel de fruta']
-                  });
-                });
+            let localMenu = null;
+            try {
+              const localData = JSON.parse(localStorage.getItem('pcb_content_data') || '{}');
+              localMenu = localData && localData.menu_comedor ? localData.menu_comedor : null;
+            } catch (e) {
+              console.warn('⚠️ Datos locales inválidos, se ignoran');
             }
+
+            function menuTimestamp(menu) {
+              return (menu && menu.menuImage && menu.menuImage.timestamp) || 0;
+            }
+
+            // Evita que el navegador muestre una imagen vieja con el mismo nombre
+            function withFreshImage(menu) {
+              if (!menu || !menu.menuImage || !menu.menuImage.src) return menu;
+              const src = menu.menuImage.src;
+              if (src.startsWith('data:') || src.startsWith('blob:')) return menu;
+              const sep = src.includes('?') ? '&' : '?';
+              return Object.assign({}, menu, {
+                menuImage: Object.assign({}, menu.menuImage, {
+                  src: src + sep + 'v=' + (menu.menuImage.timestamp || Date.now())
+                })
+              });
+            }
+
+            fetch('data/content-data.json?v=' + Date.now(), { cache: 'no-store' })
+              .then(response => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
+              })
+              .then(data => {
+                const remoteMenu = data && data.menu_comedor;
+                if (remoteMenu && menuTimestamp(remoteMenu) >= menuTimestamp(localMenu)) {
+                  console.log('✅ Menú cargado desde JSON publicado');
+                  renderMenu(withFreshImage(remoteMenu));
+                } else if (localMenu) {
+                  console.log('🍽️ Menú local más reciente que el JSON, usando localStorage');
+                  renderMenu(withFreshImage(localMenu));
+                } else {
+                  renderMenu(DEFAULT_MENU);
+                }
+              })
+              .catch(error => {
+                console.log('⚠️ No se pudo cargar el JSON (' + error.message + '), usando datos locales o por defecto');
+                renderMenu(withFreshImage(localMenu) || DEFAULT_MENU);
+              });
           })();
         </script>
           <!-- ===== CONTEO DE ALMUERZO – MAESTROS ===== -->
