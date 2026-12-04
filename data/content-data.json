@@ -102,16 +102,23 @@
   "avisos": [],
   "menu_comedor": {
     "desayuno": [
-      "Farina",
-      "Queso",
-      "Melocotón",
+      "Revoltillo",
+      "Peras Frescas",
+      "Melocotones",
       "Leche"
     ],
-    "almuerzo": [],
+    "almuerzo": [
+      "Arroz",
+      "Habichuelas guisadas con calabaza",
+      "Carne de Cerdo",
+      "Zanahoria",
+      "Manzana",
+      "Coctel de fruta"
+    ],
     "menuImage": {
-      "id": "comedor_1770342922294",
-      "src": "galeriacomedor/menu4.jpeg",
-      "timestamp": 1771792274632
+      "id": "comedor_menu5",
+      "src": "galeriacomedor/menu5.jpg",
+      "timestamp": 1796427635190
     }
   }
 }
