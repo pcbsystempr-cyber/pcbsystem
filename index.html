@@ -2288,9 +2288,93 @@
         </div>
 
         <div id="proximos-eventos-container">
-          <h3 data-translate="Próximos eventos">Próximos eventos</h3>
-          <!-- Mismas fechas que el popup de Novedades: data/calendario-academico.js (js/calendario-academico.js) -->
-          <ul class="cal-lista" id="event-list-dinamico"></ul>
+          <h3>Noticias y logros estudiantiles</h3>
+          <!-- Noticias fijas. En los que tienen data-fecha (AAAA-MM-DD) la etiqueta
+               "Mañana / Hoy / En N días / Realizado" se calcula sola (script de abajo). -->
+          <ul class="cal-lista vida-noticias">
+            <li class="cal-item vn-computec" data-fecha="2026-12-05">
+              <span class="cal-icono" aria-hidden="true">💻</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Sábado 5 de diciembre</strong><span class="cal-chip vn-cuando"></span><span class="cal-tipo">Computec</span></span>
+                <span class="cal-texto"><b>Demo Day del Congressional App Challenge:</b> nuestros estudiantes de Computec presentan sus aplicaciones.</span>
+              </span>
+            </li>
+            <li class="cal-item vn-casa" data-fecha="2026-12-11">
+              <span class="cal-icono" aria-hidden="true">🏫</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Viernes 11 de diciembre</strong><span class="cal-chip vn-cuando"></span><span class="cal-tipo">Escuela</span></span>
+                <span class="cal-texto"><b>Casa Abierta 2026:</b> ven a conocer nuestros programas vocacionales.
+                  <a href="https://pcbsystempr-cyber.github.io/casaabierta2026/" target="_blank" rel="noopener">Ver Casa Abierta →</a></span>
+              </span>
+            </li>
+            <li class="cal-item vn-culinaria">
+              <span class="cal-icono" aria-hidden="true">🍽️</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Todos los lunes</strong><span class="cal-chip">Abierto</span><span class="cal-tipo">Artes Culinarias</span></span>
+                <span class="cal-texto"><b>El Kioskito del Sabor</b> de los estudiantes de Artes Culinarias.</span>
+              </span>
+            </li>
+            <li class="cal-item vn-coop">
+              <span class="cal-icono" aria-hidden="true">🏪</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Todos los días</strong><span class="cal-chip">Disponible</span><span class="cal-tipo">Mercadeo</span></span>
+                <span class="cal-texto"><b>Cooperativa DECACoop</b> con nuestros futuros empresarios.</span>
+              </span>
+            </li>
+            <li class="cal-item vn-agricola">
+              <span class="cal-icono" aria-hidden="true">🥥</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">A la venta</strong><span class="cal-chip">Disponible</span><span class="cal-tipo">Elaboración de Productos Agrícolas</span></span>
+                <span class="cal-texto"><b>Venta de sofrito y limbers</b> de coquito y variedad, preparados por los estudiantes.</span>
+              </span>
+            </li>
+            <li class="cal-item vn-deportes">
+              <span class="cal-icono" aria-hidden="true">🏀</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Deportes</strong><span class="cal-chip">Noticia</span><span class="cal-tipo">Torneo</span></span>
+                <span class="cal-texto"><b>Buzzer Beater:</b> felicitamos a los estudiantes que participaron en el torneo.</span>
+              </span>
+            </li>
+            <li class="cal-item vn-enfermeria">
+              <span class="cal-icono" aria-hidden="true">🩺</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Enfermería</strong><span class="cal-chip">Logro</span><span class="cal-tipo">Comunidad</span></span>
+                <span class="cal-texto">Nuestros estudiantes de Enfermería participaron en la <b>marcha de March of Dimes</b>.</span>
+              </span>
+            </li>
+            <li class="cal-item vn-cosmetologia">
+              <span class="cal-icono" aria-hidden="true">💄</span>
+              <span class="cal-cuerpo">
+                <span class="cal-meta"><strong class="cal-fecha">Cosmetología</strong><span class="cal-chip">Logro</span><span class="cal-tipo">Participación</span></span>
+                <span class="cal-texto">Los estudiantes de Cosmetología participaron en el <b>San Juan Beauty Show</b>.</span>
+              </span>
+            </li>
+          </ul>
+          <style>
+            .vida-noticias .cal-texto a { color: var(--primary); font-weight: 700; white-space: nowrap; }
+            body.dark-mode .vida-noticias .cal-texto a { color: #93c5fd; }
+            .vn-computec    { border-left-color: #6366f1; }
+            .vn-casa        { border-left-color: #0ea5e9; }
+            .vn-culinaria   { border-left-color: #f97316; }
+            .vn-coop        { border-left-color: #22c55e; }
+            .vn-agricola    { border-left-color: #84cc16; }
+            .vn-deportes    { border-left-color: #ef4444; }
+            .vn-enfermeria  { border-left-color: #ec4899; }
+            .vn-cosmetologia{ border-left-color: #a855f7; }
+            .vida-noticias .vn-pasado { opacity: .75; }
+          </style>
+          <script>
+            // Etiqueta automática para las noticias con fecha (Mañana / Hoy / En N días / Realizado)
+            (function () {
+              var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+              document.querySelectorAll('.vida-noticias [data-fecha]').forEach(function (li) {
+                var dias = Math.round((new Date(li.getAttribute('data-fecha') + 'T00:00:00') - hoy) / 86400000);
+                var chip = li.querySelector('.vn-cuando');
+                chip.textContent = dias < 0 ? 'Realizado' : dias === 0 ? '¡Hoy!' : dias === 1 ? '¡Mañana!' : 'En ' + dias + ' días';
+                if (dias < 0) li.classList.add('vn-pasado');
+              });
+            })();
+          </script>
         </div>
       </div>
 
