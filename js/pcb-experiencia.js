@@ -1,7 +1,7 @@
 /**
  * pcb-experiencia.js
  * Flujo de bienvenida del index.html:
- *   1. Popup de idioma (ES/EN) + tema (claro/oscuro)   -> solo la primera visita
+ *   1. Popup de idioma (ES/EN) + tema (claro/oscuro)   -> primera visita y cada recarga
  *   2. Popup de perfil de usuario para personalizar     -> solo la primera visita
  *   3. Home fijo en el hero (sin autoscroll) y, a los 3 s, el popup de
  *      Novedades PCB Vision (una vez por sesión) con las próximas fechas
@@ -450,8 +450,16 @@
   }
 
   // Paso 3: hero + novedades
+  // El popup de idioma + tema sale la primera vez que se abre el sitio
+  // y cada vez que se recarga (refresh) el index.
+  function esRecarga() {
+    var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    return nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+  }
+  var setupPendiente = leer(CLAVES.configurado) !== 'true' || esRecarga();
+
   function siguientePaso() {
-    if (leer(CLAVES.configurado) !== 'true') return abrirSetup();
+    if (setupPendiente) { setupPendiente = false; return abrirSetup(); }
     if (!leer(CLAVES.perfil)) return abrirPerfiles();
     programarNovedades();
   }
