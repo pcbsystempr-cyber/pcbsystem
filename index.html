@@ -2289,9 +2289,8 @@
 
         <div id="proximos-eventos-container">
           <h3 data-translate="Próximos eventos">Próximos eventos</h3>
-          <ul class="event-list" id="event-list-dinamico">
-            <!-- Los eventos se cargan automáticamente desde JavaScript -->
-          </ul>
+          <!-- Mismas fechas que el popup de Novedades: data/calendario-academico.js (js/calendario-academico.js) -->
+          <ul class="cal-lista" id="event-list-dinamico"></ul>
         </div>
       </div>
 
@@ -3188,7 +3187,7 @@
   </a>
 
   <!-- ==================== SISTEMA DE EVENTOS AUTOMÁTICO ==================== -->
-  <script src="js/eventos-escolares.js"></script>
+  <!-- "Próximos eventos" usa ahora el calendario escolar (js/calendario-academico.js); js/eventos-escolares.js ya no se carga -->
 
   <script src="js/services-manager.js"></script>
   <script src="js/novedades-db.js"></script>
