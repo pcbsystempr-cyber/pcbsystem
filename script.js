@@ -41,8 +41,8 @@ function checkThemePreference() {
     document.body.classList.remove('dark-mode');
     hideThemePopup();
   } else {
-    // Si no hay preferencia guardada, mostrar el popup
-    showThemePopup();
+    // El tema solo se elige en el index.html; aqui solo se aplica el guardado
+    hideThemePopup();
   }
 }
 

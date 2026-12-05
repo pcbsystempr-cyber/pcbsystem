@@ -2941,3 +2941,7 @@ body.dark-mode .director-header h2 {
 .file-upload-input {
   display: none;
 }
+/* El tema solo se elige en el popup del index.html: el popup viejo de las demás páginas no se muestra */
+.theme-popup {
+  display: none !important;
+}

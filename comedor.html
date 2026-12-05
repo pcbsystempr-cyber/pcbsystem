@@ -407,10 +407,11 @@
   </div> -->
 
   <script>
-    // Script inline para modo claro/oscuro
+    // Script inline: solo aplica el tema guardado (el tema se elige en el index.html)
     (function () {
       function hidePopup() {
-        document.getElementById('themePopup').classList.add('hidden');
+        const popup = document.getElementById('themePopup');
+        if (popup) popup.classList.add('hidden');
       }
 
       function setLightMode() {
@@ -693,27 +694,13 @@
     })();
   </script>
 
-  <!-- Popup de selección de tema -->
-  <div id="themePopup" class="theme-popup">
-    <div class="theme-popup-content">
-      <h2 data-translate="🎨 Selecciona tu tema preferido">🎨 Selecciona tu tema preferido</h2>
-      <p data-translate="Elige cómo quieres ver el sitio web">Elige cómo quieres ver el sitio web</p>
-      <div class="theme-buttons">
-        <button class="theme-btn theme-btn-light" id="btnLightMode" data-translate="☀️ Modo Claro">
-          ☀️ Modo Claro
-        </button>
-        <button class="theme-btn theme-btn-dark" id="btnDarkMode" data-translate="🌙 Modo Oscuro">
-          🌙 Modo Oscuro
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script>
-    // Script inline para modo claro/oscuro
+    // Script inline: solo aplica el tema guardado (el tema se elige en el index.html)
     (function () {
       function hidePopup() {
-        document.getElementById('themePopup').classList.add('hidden');
+        const popup = document.getElementById('themePopup');
+        if (popup) popup.classList.add('hidden');
       }
 
       function setLightMode() {
