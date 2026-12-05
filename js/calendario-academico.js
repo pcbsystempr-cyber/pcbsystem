@@ -161,9 +161,6 @@
     if (desc) desc.textContent = t('desc', { curso: curso });
     if (subtitulo) subtitulo.textContent = t('proximas');
     if (lista) lista.innerHTML = listaHTML(proximos(6));
-    // "Próximos eventos" (Vida Estudiantil): las mismas fechas que el popup de Novedades
-    var eventosVida = document.getElementById('event-list-dinamico');
-    if (eventosVida) eventosVida.innerHTML = listaHTML(proximos(5));
     if (fuente) fuente.textContent = t('fuente', { pdf: datos.pdf.split('/').pop() });
     if (visor && visor.getAttribute('src') !== datos.pdf) visor.setAttribute('src', datos.pdf);
     if (descarga) descarga.setAttribute('href', datos.pdf);
